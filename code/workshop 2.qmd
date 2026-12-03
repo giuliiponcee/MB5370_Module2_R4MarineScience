@@ -404,4 +404,28 @@ write_csv(summary_table, here("results/summary_table.csv"))
 
 
 ```
+### Step 5: Graph
+
+To visualise the final results, we create a plot showing daily fish abundance against mean daily salinity, with a separate panel for each species. This will allow us to see how fish abundance changes along the salinity gradient for different species.
+
+```{r}
+fig_keystone <- master_table |>
+  ggplot(aes(x = mean_salinity, y = count)) +
+  geom_point(aes(colour = site), alpha = 0.6) +                 # one point per survey day
+  geom_smooth(method = "loess", se = TRUE, colour = "grey30") +  # smooth trend line
+  facet_wrap(~ scientific_name) +                                # one panel per species
+  theme_minimal() +                                              # clean theme
+  theme(strip.text = element_text(face = "italic")) +            # italic species names
+  labs(
+    x = "Mean daily salinity (ppt)",
+    y = expression("Abundance (n day"^-1*")"),
+    colour = "Site"
+  )
+
+fig_keystone
+
+ggsave(here("results/keystone_fig.png"), fig_keystone, width = 10, height = 7, dpi = 300)
+```
+
+
 
