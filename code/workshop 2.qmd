@@ -128,6 +128,7 @@ penguins_long |>
 ```
 
 Now we create a wider version with `pivot_wider()`
+
 ```{r}
 # First, we calculate the mean body mass for each species on each island using group_by() and summarise().
 
@@ -191,6 +192,106 @@ sum(is.na(penguins_spatial$latitude))
 ### Exercise 3: Wide Summary Matrix
 
 ```{r}
+max_mass_matrix <- penguins_spatial |>
+  drop_na(body_mass_g) |> # Remove penguins with no body mass recorded so they don't affect the maximum
+  
+  group_by(species, island) |> # Group the data by every combination of species and island
+  
+  summarise(max_mass = max(body_mass_g), .groups = "drop") |>
+  pivot_wider(names_from = island, values_from = max_mass)
 
+print(max_mass_matrix)
+```
 
 ## Keystone Species Exercises
+
+### Step 1: Ingestion and Decontamination
+
+**1. Read Excel**
+
+```{r}
+
+# We set where the data is:
+path <- here("data/workshop2/estuary_catch_log.xlsx")
+
+#We check the data:
+catch_raw <- excel_sheets(path) |> #Checks what windows does the excel have
+  set_names() |>
+  map(\(hoja) read_excel(path, sheet = hoja)) |> #with map( it reads one by one)
+  list_rbind(names_to = "tab") #stacks the sheets into one table; "tab" = sheet of origin
+
+#We check it worked
+glimpse(catch_raw)
+distinct(catch_raw, tab)
+
+```
+
+**2. Fix the text**
+
+```{r}
+catch_raw |> distinct(site)
+catch_raw |> distinct(species)
+
+```
+
+We can see how they are in different formats
+
+```{r}
+# We create a function to clean texts
+
+clean_text <- function(x) {
+  x |>
+    str_trim() |>                      # remove spaces from the beggining and the end 
+    str_to_lower() |>                  # everything in lowercase
+    str_replace_all("[ -]+", "_")      # spaces and dashes are transformed to underscores
+  
+}
+
+# Now we apply this function to our data
+catch_clean <- catch_raw |>
+  mutate(site = clean_text(site),
+         species = clean_text(species),
+         date = as_date(date))
+
+#We check it worked:
+glimpse(catch_clean)
+
+```
+
+**3. Metadata and dictionary **
+```{r}
+#We open it and we clean it with the function created before
+metadata <- read_csv(here("data/workshop2/estuary_metadata.csv")) |>
+  mutate(site_name = clean_text(site_name))
+
+species_dict <- read_csv(here("data/workshop2/species_dictionary.csv")) |>
+  mutate(common_name = clean_text(common_name))
+
+# We check everything is in the correct format
+catch_clean |> anti_join(metadata, by = join_by(site == site_name)) |> distinct(site)
+catch_clean |> anti_join(species_dict, by = join_by(species == common_name)) |> distinct(species)
+```
+
+**4. Sonde Data **
+
+```{r}
+sonde <- read_csv(here("data/workshop2/estuary_sonde_data.csv"))
+glimpse(sonde)
+
+#We clean the data and transform the Timestamp to a date format 
+sonde_clean <- sonde |>
+  mutate(
+    site = clean_text(site),
+    timestamp = dmy_hms(timestamp),                 
+    across(c(temperature, salinity, turbidity), \(x) na_if(x, -999))
+  )
+
+#We check it worked
+
+sum(sonde_clean$turbidity == -999, na.rm = TRUE)
+sum(sonde_clean$temperature == -999, na.rm = TRUE)
+sum(sonde_clean$salinity == -999, na.rm = TRUE)
+
+```
+
+
