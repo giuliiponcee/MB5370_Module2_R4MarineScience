@@ -258,7 +258,8 @@ glimpse(catch_clean)
 
 ```
 
-**3. Metadata and dictionary **
+**3. Metadata and dictionary**
+
 ```{r}
 #We open it and we clean it with the function created before
 metadata <- read_csv(here("data/workshop2/estuary_metadata.csv")) |>
@@ -272,7 +273,7 @@ catch_clean |> anti_join(metadata, by = join_by(site == site_name)) |> distinct(
 catch_clean |> anti_join(species_dict, by = join_by(species == common_name)) |> distinct(species)
 ```
 
-**4. Sonde Data **
+**4. Sonde Data**
 
 ```{r}
 sonde <- read_csv(here("data/workshop2/estuary_sonde_data.csv"))
@@ -282,7 +283,7 @@ glimpse(sonde)
 sonde_clean <- sonde |>
   mutate(
     site = clean_text(site),
-    timestamp = dmy_hms(timestamp),                 
+    timestamp = dmy_hm(timestamp),                 
     across(c(temperature, salinity, turbidity), \(x) na_if(x, -999))
   )
 
@@ -294,4 +295,50 @@ sum(sonde_clean$salinity == -999, na.rm = TRUE)
 
 ```
 
+### Step 2: Join Tables
 
+**1. Change Sonde Data to Daily data**
+
+The sonde data is recorded every 15 minutes, but the catch data is recorded once per day. To join them, I first needed to summarise the sonde data to daily resolution, calculating the mean temperature, salinity and turbidity for each site on each day.
+
+```{r}
+sensor_daily <- sonde_clean |>
+  mutate(date = as_date(floor_date(timestamp, "day"))) |>
+  group_by(site, date) |>
+  summarise(
+    mean_temp      = mean(temperature, na.rm = TRUE),
+    mean_salinity  = mean(salinity, na.rm = TRUE),
+    mean_turbidity = mean(turbidity, na.rm = TRUE),
+    .groups = "drop"
+  )
+
+summary(sensor_daily)
+
+```
+
+**2. Translate to scientific name**
+
+The catch log records fish using common names, but scientific journals require accepted scientific names, so we translate them.
+
+```{r}
+catch_sci <- catch_clean |>
+  left_join(species_dict, by = join_by(species == common_name)) |>
+  select(site, date, scientific_name, count)
+
+#We checked it worked for all species
+stopifnot(!anyNA(catch_sci$scientific_name))
+
+glimpse(catch_sci)
+```
+
+**3. We create the table**
+
+We combine the translated catch data (with scientific names), the site metadata and the daily sensor data into a single table. 
+
+```{r}
+master_table <- catch_sci |>
+  left_join(metadata, by = join_by(site == site_name)) |>
+  left_join(sensor_daily, by = join_by(site, date))
+
+glimpse(master_table)
+```
