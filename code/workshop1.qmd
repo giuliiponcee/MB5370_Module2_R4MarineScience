@@ -16,7 +16,7 @@ format:
 editor: visual
 ---
 
-## NOTES
+## NOTES FROM CLASS
 
 ::: {.callout-note collapse="true" appearance="minimal" icon="false"}
 ### 1. Ingesting data into R
@@ -292,4 +292,4 @@ print(biological_signal)
 ```
 :::
 
-## CHALLENGES:
+## 
