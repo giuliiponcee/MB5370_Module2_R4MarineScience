@@ -342,3 +342,37 @@ master_table <- catch_sci |>
 
 glimpse(master_table)
 ```
+
+### Step 3: Add 0's and Spatial order
+
+We need to add 0 to the rows where no fish were caught. The data only includes records for days when fish were actually caught, meaning that days when a species was absent from a site are missing. These are true zeros, and they are important for our analysis.
+
+**1. Add 0's**
+
+```{r}
+master_table <- master_table |>
+  complete(
+    nesting(site, date, zone, mean_temp, mean_salinity, mean_turbidity),
+    scientific_name,
+    fill = list(count = 0)
+  ) |>
+  # with coalesce we replace any NA left in count with 0
+  mutate(count = coalesce(count, 0))
+
+nrow(master_table)    #it should be 480 because we have 4 sites, 4 species and 30 days                   
+stopifnot(nrow(master_table) == 480)    
+sum(is.na(master_table$count))  
+```
+
+** 2.Spatial order**
+
+We set the order from upstream to downstream
+```{r}
+master_table <- master_table |>
+  mutate(site = factor(site, levels = c("upper_ross", "mid_ross", "lower_ross", "ross_mouth")))
+
+#we check it worked
+
+levels(master_table$site)       
+sum(is.na(master_table$site))
+```
