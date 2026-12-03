@@ -92,6 +92,89 @@ Missing values (NA) can represent different things, so it is important to handle
 ## Penguins Exercises
 
 ```{r}
+library(palmerpenguins)
+```
+
+### Example:
+
+Creating a long version of the penguins dataset with `pivot_longer`
+
+```{r}
+
+penguins_long <- penguins |>
+  pivot_longer(
+    cols = c(bill_length_mm, bill_depth_mm, flipper_length_mm, body_mass_g),
+    names_to = "measurement_type",
+    values_to = "value"
+  )
+
+head(penguins_long)
+
+
+# we create a plot removing NA values 
+
+penguins_long |>
+  drop_na(value) |>
+  ggplot(aes(x = value, fill = species)) +
+  geom_histogram(bins = 30, alpha = 0.7, colour = "black") +
+  facet_wrap(~ measurement_type, scales = "free_x") +
+  theme_minimal() +
+  labs(
+    title = "Morphometric distributions across penguin species",
+    x = "Measurement value",
+    y = "Frequency"
+  )
+
+```
+
+Now we create a wider version with `pivot_wider()`
+```{r}
+# First, we calculate the mean body mass for each species on each island using group_by() and summarise().
+
+mass_summary <- penguins |>
+  drop_na(body_mass_g) |>
+  group_by(species, island) |>
+  summarise(mean_mass = mean(body_mass_g))
+
+head(mass_summary)
+
+#now we can use pivot_wider() to tidy it
+
+mass_matrix <- mass_summary |>
+  pivot_wider(
+    names_from = island,
+    values_from = mean_mass
+  )
+
+head(mass_matrix)
+
+
+```
+
+### Exercise 1: Clean Metadata
+
+```{r}
+# The messy metadata provided 
+island_metadata <- tibble(
+  island_name = c(" biscoe", "Dream ", "Torgersen"),
+  station_install = c("15/01/2003", "22-03-2004", "05/11/2001"),
+  latitude = c(-64.81, -64.73, -64.76)
+)
+
+
+print(island_metadata)
+
+
+clean_metadata <- island_metadata |>
+  mutate(
+    island_name = str_to_title(str_trim(island_name)),  # we remove spaces  
+    station_install = dmy(station_install)              
+  )
+
+# Check
+unique(penguins$island)
+clean_metadata$island_name
+
 
 ```
 
