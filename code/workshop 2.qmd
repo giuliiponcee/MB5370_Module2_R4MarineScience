@@ -148,7 +148,6 @@ mass_matrix <- mass_summary |>
 
 head(mass_matrix)
 
-
 ```
 
 ### Exercise 1: Clean Metadata
@@ -175,7 +174,23 @@ clean_metadata <- island_metadata |>
 unique(penguins$island)
 clean_metadata$island_name
 
-
 ```
+
+### Exercise 2: Relational Join
+
+```{r}
+penguins_spatial <- penguins |>
+  left_join(clean_metadata, by = join_by(island == island_name))
+
+head(penguins_spatial)
+
+# we check there's no new NA
+sum(is.na(penguins_spatial$latitude))
+```
+
+### Exercise 3: Wide Summary Matrix
+
+```{r}
+
 
 ## Keystone Species Exercises
