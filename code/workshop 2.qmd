@@ -10,4 +10,74 @@ output:
     self_contained: true
 ---
 
-## 
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(echo = TRUE, message = FALSE, warning = FALSE)
+```
+
+```{r packages}
+library(tidyverse)       # dplyr, tidyr, stringr, ggplot2, purrr
+library(lubridate)
+library(readxl)
+library(palmerpenguins)
+library(here)
+```
+
+## Key Concepts
+
+### Tidying data
+
+It is very important to keep data tidy and organised. To do this, we follow three rules: each variable has its own column, each observation has its own row, and each value has its own cell. For example, in a turtle survey I would have one column for species, one column for shell length, and one row for each turtle. R and the `tidyverse`, including `ggplot2`, work best with tables like this.
+
+It is very useful to know how to reshape data when needed
+
+#### pivot_longer()
+
+`pivot_longer()` is a function we use to reshape data when the values of a variable are stored in the column names. For example, if we have one column for each month (jan, feb, mar) containing coral cover data, the table is too wide. This function transforms it into a longer format by adding rows and reducing the number of columns, so each row represents one observation. It uses three main arguments: `cols`, which tells R which columns to reshape; `names_to`, which specifies the name of the new column containing the original column names (in this case, "month"); and `values_to`, which specifies the name of the new column containing the values (in this case, "cover"). This format makes it easier to use `ggplot2` to colour or create facets by month.
+
+Example:
+
+```{r}
+df <- tribble(
+  ~id,  ~bp1, ~bp2,
+   "A",  100,  120,
+   "B",  140,  115,
+   "C",  120,  125
+)
+
+df |> 
+  pivot_longer(
+    cols = bp1:bp2,
+    names_to = "measurement",
+    values_to = "value"
+  )
+
+```
+
+#### pivot_wider()
+
+`pivot_wider()` does the opposite of `pivot_longer()`. We use it when one observation is spread across several rows. For example, if each site has one row for temperature and another for salinity, we can use `names_from` and `values_from` to reorganise the data so that both variables appear in separate columns within the same row. It is also useful for creating clear summary tables, such as comparing species across different islands.
+
+Example:
+```{r}
+df <- tribble(
+  ~id, ~measurement, ~value,
+  "A",        "bp1",    100,
+  "B",        "bp1",    140,
+  "B",        "bp2",    115, 
+  "A",        "bp2",    120,
+  "A",        "bp3",    105
+)
+
+df |> 
+  pivot_wider(
+    names_from = measurement,
+    values_from = value
+  )
+
+```
+
+
+
+## Penguins Exercises
+
+## Keystone Species Exercises
