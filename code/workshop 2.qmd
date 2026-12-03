@@ -1,7 +1,13 @@
 ---
-title: "Workshop 2: "
-format: html
-editor: visual
+title: " Workshop 2: Advanced data wrangling"
+author: "Giuliana Ponce"
+date: "`r format(Sys.time(), '%d %B, %Y')`"
+output:
+  html_document:
+    toc: yes
+    toc_float: yes
+    code_folding: show
+    self_contained: true
 ---
 
 ## 
