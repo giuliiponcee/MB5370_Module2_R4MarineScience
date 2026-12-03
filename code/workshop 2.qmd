@@ -376,3 +376,32 @@ master_table <- master_table |>
 levels(master_table$site)       
 sum(is.na(master_table$site))
 ```
+
+### Step 4: Summary table
+
+To summarise the data, we calculate the mean, standard deviation (SD) and standard error (SE) of fish abundance and salinity for each species in each estuary zone. The SD tells us how much the daily values vary, while the SE indicates how precise our estimated mean is.
+
+```{r}
+summary_table <- master_table |>
+  group_by(scientific_name, site) |>
+  summarise(
+    mean_count = mean(count),
+    sd_count   = sd(count),
+    se_count   = sd_count / sqrt(n()),
+    mean_sal   = mean(mean_salinity, na.rm = TRUE),
+    sd_sal     = sd(mean_salinity, na.rm = TRUE),
+    se_sal     = sd_sal / sqrt(sum(!is.na(mean_salinity))),
+    .groups = "drop"
+  )
+
+#we check the table just created
+glimpse(summary_table)
+
+#we save it 
+
+dir.create(here("results"), showWarnings = FALSE)   
+write_csv(summary_table, here("results/summary_table.csv"))
+
+
+```
+
