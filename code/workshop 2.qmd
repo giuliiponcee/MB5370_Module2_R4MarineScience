@@ -58,6 +58,7 @@ df |>
 `pivot_wider()` does the opposite of `pivot_longer()`. We use it when one observation is spread across several rows. For example, if each site has one row for temperature and another for salinity, we can use `names_from` and `values_from` to reorganise the data so that both variables appear in separate columns within the same row. It is also useful for creating clear summary tables, such as comparing species across different islands.
 
 Example:
+
 ```{r}
 df <- tribble(
   ~id, ~measurement, ~value,
@@ -76,8 +77,22 @@ df |>
 
 ```
 
+#### separate() and unite()
 
+`separate()` is a function we use to split one column containing two pieces of information into two separate columns. For example, we can split "745/19987071" into cases and population. `unite()` does the opposite by combining two or more columns into one.
+
+#### Joins
+
+Joins are functions we use to combine two tables based on a shared column, called a key, such as a site code. `left_join()` keeps all the rows from our main table and adds the matching information from the second table. `inner_join()` keeps only the rows that have matches in both tables, while `anti_join()` shows the rows that do not have a match. We can use `anti_join()` to check for errors, such as misspelled site or species names, before joining the tables.
+
+#### Missing values (NA)
+
+Missing values (NA) can represent different things, so it is important to handle them carefully. We use `na_if()` to convert error codes, such as -999 from a faulty sensor, into real NA values. `coalesce()` replaces missing values with another value, such as 0 when for example no fish were caught. `complete()` adds missing rows to the dataset so that zeros can be recorded explicitly. Finally, `drop_na()` removes rows containing missing values when we cannot use them. The most important thing is to understand whether an NA means "we don't know" or "zero".
 
 ## Penguins Exercises
+
+```{r}
+
+```
 
 ## Keystone Species Exercises
