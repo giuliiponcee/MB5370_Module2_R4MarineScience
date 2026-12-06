@@ -1,13 +1,19 @@
 ---
-title: " Workshop 2: Advanced data wrangling"
+title: "WORKSHOP 2: ADVANCED DATA WRANGLING"
 author: "Giuliana Ponce"
-date: "`r format(Sys.time(), '%d %B, %Y')`"
-output:
-  html_document:
-    toc: yes
-    toc_float: yes
-    code_folding: show
-    self_contained: true
+format:
+  html: 
+    code-fold: true
+    code-summary: "Show code"
+    code-tools: true
+    toc: true
+    toc-depth: 3
+    toc-location: left
+    toc-title: "Contents"
+    smooth-scroll: true
+    css: styles.css
+    include-after-body: fold.html
+editor: visual
 ---
 
 ```{r setup, include=FALSE}
