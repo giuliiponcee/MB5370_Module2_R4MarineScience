@@ -1,5 +1,6 @@
 ---
 title: "WORKSHOP 1: FOUNDATIONS OF DATA SCIENCE"
+sub-title: "Notes from class"
 author: "Giuliana Ponce"
 format:
   html: 
@@ -16,10 +17,10 @@ format:
 editor: visual
 ---
 
-## NOTES FROM CLASS
 
-::: {.callout-note collapse="true" appearance="minimal" icon="false"}
-### 1. Ingesting data into R
+
+
+## 1. Ingesting data into R
 
 Loading the primary data science framework and Excel import library
 
@@ -65,10 +66,9 @@ mangrove_data <- read_csv(
   skip = 5,   # Skip the first 5 lines of field notes
   na = c(".", "NA", "9999", "ND", "blank"))  # Convert known text alts to true NA
 ```
-:::
 
-::: {.callout-note collapse="true" appearance="minimal" icon="false"}
-### 2. Data frame architectures
+
+## 2. Data frame architectures
 
 Force a modern tibble to degrade into a legacy base R data frame structure
 
@@ -89,10 +89,8 @@ And compare with tibble alternative
 ```{r}
 print(benthic_cover)
 ```
-:::
 
-::: {.callout-note collapse="true" appearance="minimal" icon="false"}
-### 3. Wrangling out ecological signals using Palmer Penguins
+## 3. Wrangling out ecological signals using Palmer Penguins
 
 To explore how data wrangling reveals information about underlying ecology, we will transition to working with a landmark built-in dataset: the Palmer Penguins archive.
 
@@ -119,12 +117,10 @@ summary(penguins)
 ```
 
 This is an immediate diagnostic tool That reports the presence of missing indicators (NA).
-:::
 
-::: {.callout-note collapse="true" appearance="minimal" icon="false"}
-### 4. Foundational grammar
+## 4. Foundational grammar
 
-#### 4.1 Isolating attributes with select()
+### 4.1 Isolating attributes with select()
 
 Ecological data tables frequently collect duplicate logistics records that do not contribute to morphological or physiological questions. The select() verb allows you to slice your datasets vertically, isolating or dropping columns based on variable names:
 
@@ -149,7 +145,7 @@ clean_scientific_fields <- select(penguins, -year)
 glimpse(clean_scientific_fields)
 ```
 
-#### 4.2 Sifting rows with select()
+### 4.2 Sifting rows with select()
 
 While select() targets variables vertically, filter() isolates records horizontally based on targeted conditional parameters. R evaluates every row against your logical expressions, retaining entries that evaluate to TRUE and dropping those that return FALSE or NA
 
@@ -179,7 +175,7 @@ biscoe_gentoo <- filter(penguins, species == "Gentoo" & island == "Biscoe")
 sub_islands <- filter(penguins, island %in% c("Dream", "Torgersen"))
 ```
 
-#### 4.3 Ordering sequences with arrange()
+### 4.3 Ordering sequences with arrange()
 
 The arrange() verb alters the sorting configuration of rows within the data frame without changing individual cell values. This is essential for inspecting size hierarchies or chronologically ordering long-term environmental observation lines:
 
@@ -201,7 +197,7 @@ heaviest_first <- arrange(penguins, desc(body_mass_g))
 stratified_morphology <- arrange(penguins, species, desc(bill_length_mm))
 ```
 
-#### 4.4. Pipe (\|\>)
+### 4.4. Pipe (\|\>)
 
 Pipe helps us to pass our data through a series of transformations in a single linear flow, avoiding creating multiple versions of our data.
 
@@ -244,9 +240,8 @@ penguin_ratios <- penguins  |>
 
 glimpse(penguin_ratios)
 ```
-:::
 
-::: {.callout-note collapse="true" appearance="minimal" icon="false"}
+
 ### 5. Data aggregation and ecological summarisation
 
 To extract meaningful biological conclusions (such as determining whether morphological allometry varies by species or island group) you must compress thousands of individual observations into explicit population summary metrics.
@@ -290,6 +285,5 @@ biological_signal <- penguins %>%
 
 print(biological_signal)
 ```
-:::
 
-## 
+
