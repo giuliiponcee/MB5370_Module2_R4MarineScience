@@ -1642,7 +1642,7 @@ $ se_sal          &lt;dbl&gt; 0.03414476, 0.07276685, 0.06455371, 0.01904524, 0.
 <span id="cb67-367"><a href="#cb67-367" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb67-368"><a href="#cb67-368" aria-hidden="true" tabindex="-1"></a>**3. We create the table**</span>
 <span id="cb67-369"><a href="#cb67-369" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb67-370"><a href="#cb67-370" aria-hidden="true" tabindex="-1"></a>We combine the translated catch data (with scientific names), the site metadata and the daily sensor data into a single table. </span>
+<span id="cb67-370"><a href="#cb67-370" aria-hidden="true" tabindex="-1"></a>We combine the translated catch data (with scientific names), the site metadata and the daily sensor data into a single table.</span>
 <span id="cb67-371"><a href="#cb67-371" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb67-374"><a href="#cb67-374" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
 <span id="cb67-375"><a href="#cb67-375" aria-hidden="true" tabindex="-1"></a>master_table <span class="ot">&lt;-</span> catch_sci <span class="sc">|&gt;</span></span>
@@ -1673,72 +1673,72 @@ $ se_sal          &lt;dbl&gt; 0.03414476, 0.07276685, 0.06455371, 0.01904524, 0.
 <span id="cb67-402"><a href="#cb67-402" aria-hidden="true" tabindex="-1"></a><span class="fu">sum</span>(<span class="fu">is.na</span>(master_table<span class="sc">$</span>count))  </span>
 <span id="cb67-403"><a href="#cb67-403" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
 <span id="cb67-404"><a href="#cb67-404" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb67-405"><a href="#cb67-405" aria-hidden="true" tabindex="-1"></a>** 2.Spatial order**</span>
+<span id="cb67-405"><a href="#cb67-405" aria-hidden="true" tabindex="-1"></a><span class="sc">\*\*</span> 2.Spatial order<span class="sc">\*\*</span></span>
 <span id="cb67-406"><a href="#cb67-406" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb67-407"><a href="#cb67-407" aria-hidden="true" tabindex="-1"></a>We set the order from upstream to downstream</span>
-<span id="cb67-410"><a href="#cb67-410" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
-<span id="cb67-411"><a href="#cb67-411" aria-hidden="true" tabindex="-1"></a>master_table <span class="ot">&lt;-</span> master_table <span class="sc">|&gt;</span></span>
-<span id="cb67-412"><a href="#cb67-412" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">site =</span> <span class="fu">factor</span>(site, <span class="at">levels =</span> <span class="fu">c</span>(<span class="st">"upper_ross"</span>, <span class="st">"mid_ross"</span>, <span class="st">"lower_ross"</span>, <span class="st">"ross_mouth"</span>)))</span>
-<span id="cb67-413"><a href="#cb67-413" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb67-414"><a href="#cb67-414" aria-hidden="true" tabindex="-1"></a><span class="co">#we check it worked</span></span>
-<span id="cb67-415"><a href="#cb67-415" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb67-416"><a href="#cb67-416" aria-hidden="true" tabindex="-1"></a><span class="fu">levels</span>(master_table<span class="sc">$</span>site)       </span>
-<span id="cb67-417"><a href="#cb67-417" aria-hidden="true" tabindex="-1"></a><span class="fu">sum</span>(<span class="fu">is.na</span>(master_table<span class="sc">$</span>site))</span>
-<span id="cb67-418"><a href="#cb67-418" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
-<span id="cb67-419"><a href="#cb67-419" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb67-420"><a href="#cb67-420" aria-hidden="true" tabindex="-1"></a><span class="fu">### Step 4: Summary table</span></span>
-<span id="cb67-421"><a href="#cb67-421" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb67-422"><a href="#cb67-422" aria-hidden="true" tabindex="-1"></a>To summarise the data, we calculate the mean, standard deviation (SD) and standard error (SE) of fish abundance and salinity for each species in each estuary zone. The SD tells us how much the daily values vary, while the SE indicates how precise our estimated mean is.</span>
-<span id="cb67-423"><a href="#cb67-423" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb67-426"><a href="#cb67-426" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
-<span id="cb67-427"><a href="#cb67-427" aria-hidden="true" tabindex="-1"></a>summary_table <span class="ot">&lt;-</span> master_table <span class="sc">|&gt;</span></span>
-<span id="cb67-428"><a href="#cb67-428" aria-hidden="true" tabindex="-1"></a>  <span class="fu">group_by</span>(scientific_name, site) <span class="sc">|&gt;</span></span>
-<span id="cb67-429"><a href="#cb67-429" aria-hidden="true" tabindex="-1"></a>  <span class="fu">summarise</span>(</span>
-<span id="cb67-430"><a href="#cb67-430" aria-hidden="true" tabindex="-1"></a>    <span class="at">mean_count =</span> <span class="fu">mean</span>(count),</span>
-<span id="cb67-431"><a href="#cb67-431" aria-hidden="true" tabindex="-1"></a>    <span class="at">sd_count   =</span> <span class="fu">sd</span>(count),</span>
-<span id="cb67-432"><a href="#cb67-432" aria-hidden="true" tabindex="-1"></a>    <span class="at">se_count   =</span> sd_count <span class="sc">/</span> <span class="fu">sqrt</span>(<span class="fu">n</span>()),</span>
-<span id="cb67-433"><a href="#cb67-433" aria-hidden="true" tabindex="-1"></a>    <span class="at">mean_sal   =</span> <span class="fu">mean</span>(mean_salinity, <span class="at">na.rm =</span> <span class="cn">TRUE</span>),</span>
-<span id="cb67-434"><a href="#cb67-434" aria-hidden="true" tabindex="-1"></a>    <span class="at">sd_sal     =</span> <span class="fu">sd</span>(mean_salinity, <span class="at">na.rm =</span> <span class="cn">TRUE</span>),</span>
-<span id="cb67-435"><a href="#cb67-435" aria-hidden="true" tabindex="-1"></a>    <span class="at">se_sal     =</span> sd_sal <span class="sc">/</span> <span class="fu">sqrt</span>(<span class="fu">sum</span>(<span class="sc">!</span><span class="fu">is.na</span>(mean_salinity))),</span>
-<span id="cb67-436"><a href="#cb67-436" aria-hidden="true" tabindex="-1"></a>    <span class="at">.groups =</span> <span class="st">"drop"</span></span>
-<span id="cb67-437"><a href="#cb67-437" aria-hidden="true" tabindex="-1"></a>  )</span>
-<span id="cb67-438"><a href="#cb67-438" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb67-439"><a href="#cb67-439" aria-hidden="true" tabindex="-1"></a><span class="co">#we check the table just created</span></span>
-<span id="cb67-440"><a href="#cb67-440" aria-hidden="true" tabindex="-1"></a><span class="fu">glimpse</span>(summary_table)</span>
-<span id="cb67-441"><a href="#cb67-441" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb67-442"><a href="#cb67-442" aria-hidden="true" tabindex="-1"></a><span class="co">#we save it </span></span>
-<span id="cb67-443"><a href="#cb67-443" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb67-444"><a href="#cb67-444" aria-hidden="true" tabindex="-1"></a><span class="fu">dir.create</span>(<span class="fu">here</span>(<span class="st">"results"</span>), <span class="at">showWarnings =</span> <span class="cn">FALSE</span>)   </span>
-<span id="cb67-445"><a href="#cb67-445" aria-hidden="true" tabindex="-1"></a><span class="fu">write_csv</span>(summary_table, <span class="fu">here</span>(<span class="st">"results/summary_table.csv"</span>))</span>
-<span id="cb67-446"><a href="#cb67-446" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb67-408"><a href="#cb67-408" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb67-411"><a href="#cb67-411" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
+<span id="cb67-412"><a href="#cb67-412" aria-hidden="true" tabindex="-1"></a>master_table <span class="ot">&lt;-</span> master_table <span class="sc">|&gt;</span></span>
+<span id="cb67-413"><a href="#cb67-413" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">site =</span> <span class="fu">factor</span>(site, <span class="at">levels =</span> <span class="fu">c</span>(<span class="st">"upper_ross"</span>, <span class="st">"mid_ross"</span>, <span class="st">"lower_ross"</span>, <span class="st">"ross_mouth"</span>)))</span>
+<span id="cb67-414"><a href="#cb67-414" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb67-415"><a href="#cb67-415" aria-hidden="true" tabindex="-1"></a><span class="co">#we check it worked</span></span>
+<span id="cb67-416"><a href="#cb67-416" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb67-417"><a href="#cb67-417" aria-hidden="true" tabindex="-1"></a><span class="fu">levels</span>(master_table<span class="sc">$</span>site)       </span>
+<span id="cb67-418"><a href="#cb67-418" aria-hidden="true" tabindex="-1"></a><span class="fu">sum</span>(<span class="fu">is.na</span>(master_table<span class="sc">$</span>site))</span>
+<span id="cb67-419"><a href="#cb67-419" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb67-420"><a href="#cb67-420" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb67-421"><a href="#cb67-421" aria-hidden="true" tabindex="-1"></a><span class="fu">### Step 4: Summary table</span></span>
+<span id="cb67-422"><a href="#cb67-422" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb67-423"><a href="#cb67-423" aria-hidden="true" tabindex="-1"></a>To summarise the data, we calculate the mean, standard deviation (SD) and standard error (SE) of fish abundance and salinity for each species in each estuary zone. The SD tells us how much the daily values vary, while the SE indicates how precise our estimated mean is.</span>
+<span id="cb67-424"><a href="#cb67-424" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb67-427"><a href="#cb67-427" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
+<span id="cb67-428"><a href="#cb67-428" aria-hidden="true" tabindex="-1"></a>summary_table <span class="ot">&lt;-</span> master_table <span class="sc">|&gt;</span></span>
+<span id="cb67-429"><a href="#cb67-429" aria-hidden="true" tabindex="-1"></a>  <span class="fu">group_by</span>(scientific_name, site) <span class="sc">|&gt;</span></span>
+<span id="cb67-430"><a href="#cb67-430" aria-hidden="true" tabindex="-1"></a>  <span class="fu">summarise</span>(</span>
+<span id="cb67-431"><a href="#cb67-431" aria-hidden="true" tabindex="-1"></a>    <span class="at">mean_count =</span> <span class="fu">mean</span>(count),</span>
+<span id="cb67-432"><a href="#cb67-432" aria-hidden="true" tabindex="-1"></a>    <span class="at">sd_count   =</span> <span class="fu">sd</span>(count),</span>
+<span id="cb67-433"><a href="#cb67-433" aria-hidden="true" tabindex="-1"></a>    <span class="at">se_count   =</span> sd_count <span class="sc">/</span> <span class="fu">sqrt</span>(<span class="fu">n</span>()),</span>
+<span id="cb67-434"><a href="#cb67-434" aria-hidden="true" tabindex="-1"></a>    <span class="at">mean_sal   =</span> <span class="fu">mean</span>(mean_salinity, <span class="at">na.rm =</span> <span class="cn">TRUE</span>),</span>
+<span id="cb67-435"><a href="#cb67-435" aria-hidden="true" tabindex="-1"></a>    <span class="at">sd_sal     =</span> <span class="fu">sd</span>(mean_salinity, <span class="at">na.rm =</span> <span class="cn">TRUE</span>),</span>
+<span id="cb67-436"><a href="#cb67-436" aria-hidden="true" tabindex="-1"></a>    <span class="at">se_sal     =</span> sd_sal <span class="sc">/</span> <span class="fu">sqrt</span>(<span class="fu">sum</span>(<span class="sc">!</span><span class="fu">is.na</span>(mean_salinity))),</span>
+<span id="cb67-437"><a href="#cb67-437" aria-hidden="true" tabindex="-1"></a>    <span class="at">.groups =</span> <span class="st">"drop"</span></span>
+<span id="cb67-438"><a href="#cb67-438" aria-hidden="true" tabindex="-1"></a>  )</span>
+<span id="cb67-439"><a href="#cb67-439" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb67-440"><a href="#cb67-440" aria-hidden="true" tabindex="-1"></a><span class="co">#we check the table just created</span></span>
+<span id="cb67-441"><a href="#cb67-441" aria-hidden="true" tabindex="-1"></a><span class="fu">glimpse</span>(summary_table)</span>
+<span id="cb67-442"><a href="#cb67-442" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb67-443"><a href="#cb67-443" aria-hidden="true" tabindex="-1"></a><span class="co">#we save it </span></span>
+<span id="cb67-444"><a href="#cb67-444" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb67-445"><a href="#cb67-445" aria-hidden="true" tabindex="-1"></a><span class="fu">dir.create</span>(<span class="fu">here</span>(<span class="st">"results"</span>), <span class="at">showWarnings =</span> <span class="cn">FALSE</span>)   </span>
+<span id="cb67-446"><a href="#cb67-446" aria-hidden="true" tabindex="-1"></a><span class="fu">write_csv</span>(summary_table, <span class="fu">here</span>(<span class="st">"results/summary_table.csv"</span>))</span>
 <span id="cb67-447"><a href="#cb67-447" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb67-448"><a href="#cb67-448" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
-<span id="cb67-449"><a href="#cb67-449" aria-hidden="true" tabindex="-1"></a><span class="fu">### Step 5: Graph</span></span>
+<span id="cb67-448"><a href="#cb67-448" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb67-449"><a href="#cb67-449" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
 <span id="cb67-450"><a href="#cb67-450" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb67-451"><a href="#cb67-451" aria-hidden="true" tabindex="-1"></a>To visualise the final results, we create a plot showing daily fish abundance against mean daily salinity, with a separate panel for each species. This will allow us to see how fish abundance changes along the salinity gradient for different species.</span>
+<span id="cb67-451"><a href="#cb67-451" aria-hidden="true" tabindex="-1"></a><span class="fu">### Step 5: Graph</span></span>
 <span id="cb67-452"><a href="#cb67-452" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb67-455"><a href="#cb67-455" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
-<span id="cb67-456"><a href="#cb67-456" aria-hidden="true" tabindex="-1"></a>fig_keystone <span class="ot">&lt;-</span> master_table <span class="sc">|&gt;</span> <span class="fu">mutate</span>(<span class="at">site =</span> <span class="fu">factor</span>(site,</span>
-<span id="cb67-457"><a href="#cb67-457" aria-hidden="true" tabindex="-1"></a>                       <span class="at">levels =</span> <span class="fu">c</span>(<span class="st">"upper_ross"</span>, <span class="st">"mid_ross"</span>, <span class="st">"lower_ross"</span>, <span class="st">"ross_mouth"</span>),</span>
-<span id="cb67-458"><a href="#cb67-458" aria-hidden="true" tabindex="-1"></a>                       <span class="at">labels =</span> <span class="fu">c</span>(<span class="st">"Upper Ross"</span>, <span class="st">"Mid Ross"</span>, <span class="st">"Lower Ross"</span>, <span class="st">"Ross Mouth"</span>))) <span class="sc">|&gt;</span></span>
-<span id="cb67-459"><a href="#cb67-459" aria-hidden="true" tabindex="-1"></a>  <span class="fu">ggplot</span>(<span class="fu">aes</span>(<span class="at">x =</span> mean_salinity, <span class="at">y =</span> count)) <span class="sc">+</span></span>
-<span id="cb67-460"><a href="#cb67-460" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_point</span>(<span class="fu">aes</span>(<span class="at">colour =</span> site), <span class="at">alpha =</span> <span class="fl">0.6</span>) <span class="sc">+</span>                 <span class="co"># one point per survey day</span></span>
-<span id="cb67-461"><a href="#cb67-461" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_smooth</span>(<span class="at">method =</span> <span class="st">"loess"</span>, <span class="at">se =</span> <span class="cn">TRUE</span>, <span class="at">colour =</span> <span class="st">"grey30"</span>) <span class="sc">+</span>  <span class="co"># smooth trend line</span></span>
-<span id="cb67-462"><a href="#cb67-462" aria-hidden="true" tabindex="-1"></a>  <span class="fu">facet_wrap</span>(<span class="sc">~</span> scientific_name) <span class="sc">+</span>                                <span class="co"># one panel per species</span></span>
-<span id="cb67-463"><a href="#cb67-463" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme_minimal</span>() <span class="sc">+</span>                                              <span class="co"># clean theme</span></span>
-<span id="cb67-464"><a href="#cb67-464" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme</span>(<span class="at">strip.text =</span> <span class="fu">element_text</span>(<span class="at">face =</span> <span class="st">"italic"</span>)) <span class="sc">+</span>            <span class="co"># italic species names</span></span>
-<span id="cb67-465"><a href="#cb67-465" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(</span>
-<span id="cb67-466"><a href="#cb67-466" aria-hidden="true" tabindex="-1"></a>    <span class="at">x =</span> <span class="st">"Mean daily salinity (ppt)"</span>,</span>
-<span id="cb67-467"><a href="#cb67-467" aria-hidden="true" tabindex="-1"></a>    <span class="at">y =</span> <span class="fu">expression</span>(<span class="st">"Abundance (n day"</span><span class="sc">^-</span><span class="dv">1</span><span class="sc">*</span><span class="st">")"</span>),</span>
-<span id="cb67-468"><a href="#cb67-468" aria-hidden="true" tabindex="-1"></a>    <span class="at">colour =</span> <span class="st">"Site"</span></span>
-<span id="cb67-469"><a href="#cb67-469" aria-hidden="true" tabindex="-1"></a>  )</span>
-<span id="cb67-470"><a href="#cb67-470" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb67-471"><a href="#cb67-471" aria-hidden="true" tabindex="-1"></a>fig_keystone</span>
+<span id="cb67-453"><a href="#cb67-453" aria-hidden="true" tabindex="-1"></a>To visualise the final results, we create a plot showing daily fish abundance against mean daily salinity, with a separate panel for each species. This will allow us to see how fish abundance changes along the salinity gradient for different species.</span>
+<span id="cb67-454"><a href="#cb67-454" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb67-457"><a href="#cb67-457" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
+<span id="cb67-458"><a href="#cb67-458" aria-hidden="true" tabindex="-1"></a>fig_keystone <span class="ot">&lt;-</span> master_table <span class="sc">|&gt;</span> <span class="fu">mutate</span>(<span class="at">site =</span> <span class="fu">factor</span>(site,</span>
+<span id="cb67-459"><a href="#cb67-459" aria-hidden="true" tabindex="-1"></a>                       <span class="at">levels =</span> <span class="fu">c</span>(<span class="st">"upper_ross"</span>, <span class="st">"mid_ross"</span>, <span class="st">"lower_ross"</span>, <span class="st">"ross_mouth"</span>),</span>
+<span id="cb67-460"><a href="#cb67-460" aria-hidden="true" tabindex="-1"></a>                       <span class="at">labels =</span> <span class="fu">c</span>(<span class="st">"Upper Ross"</span>, <span class="st">"Mid Ross"</span>, <span class="st">"Lower Ross"</span>, <span class="st">"Ross Mouth"</span>))) <span class="sc">|&gt;</span></span>
+<span id="cb67-461"><a href="#cb67-461" aria-hidden="true" tabindex="-1"></a>  <span class="fu">ggplot</span>(<span class="fu">aes</span>(<span class="at">x =</span> mean_salinity, <span class="at">y =</span> count)) <span class="sc">+</span></span>
+<span id="cb67-462"><a href="#cb67-462" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_point</span>(<span class="fu">aes</span>(<span class="at">colour =</span> site), <span class="at">alpha =</span> <span class="fl">0.6</span>) <span class="sc">+</span>                 <span class="co"># one point per survey day</span></span>
+<span id="cb67-463"><a href="#cb67-463" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_smooth</span>(<span class="at">method =</span> <span class="st">"loess"</span>, <span class="at">se =</span> <span class="cn">TRUE</span>, <span class="at">colour =</span> <span class="st">"grey30"</span>) <span class="sc">+</span>  <span class="co"># smooth trend line</span></span>
+<span id="cb67-464"><a href="#cb67-464" aria-hidden="true" tabindex="-1"></a>  <span class="fu">facet_wrap</span>(<span class="sc">~</span> scientific_name) <span class="sc">+</span>                                <span class="co"># one panel per species</span></span>
+<span id="cb67-465"><a href="#cb67-465" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme_minimal</span>() <span class="sc">+</span>                                              <span class="co"># clean theme</span></span>
+<span id="cb67-466"><a href="#cb67-466" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme</span>(<span class="at">strip.text =</span> <span class="fu">element_text</span>(<span class="at">face =</span> <span class="st">"italic"</span>)) <span class="sc">+</span>            <span class="co"># italic species names</span></span>
+<span id="cb67-467"><a href="#cb67-467" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(</span>
+<span id="cb67-468"><a href="#cb67-468" aria-hidden="true" tabindex="-1"></a>    <span class="at">x =</span> <span class="st">"Mean daily salinity (ppt)"</span>,</span>
+<span id="cb67-469"><a href="#cb67-469" aria-hidden="true" tabindex="-1"></a>    <span class="at">y =</span> <span class="fu">expression</span>(<span class="st">"Abundance (n day"</span><span class="sc">^-</span><span class="dv">1</span><span class="sc">*</span><span class="st">")"</span>),</span>
+<span id="cb67-470"><a href="#cb67-470" aria-hidden="true" tabindex="-1"></a>    <span class="at">colour =</span> <span class="st">"Site"</span></span>
+<span id="cb67-471"><a href="#cb67-471" aria-hidden="true" tabindex="-1"></a>  )</span>
 <span id="cb67-472"><a href="#cb67-472" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb67-473"><a href="#cb67-473" aria-hidden="true" tabindex="-1"></a><span class="fu">ggsave</span>(<span class="fu">here</span>(<span class="st">"results/keystone_fig.png"</span>), fig_keystone, <span class="at">width =</span> <span class="dv">10</span>, <span class="at">height =</span> <span class="dv">7</span>, <span class="at">dpi =</span> <span class="dv">300</span>)</span>
-<span id="cb67-474"><a href="#cb67-474" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
-<span id="cb67-475"><a href="#cb67-475" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb67-476"><a href="#cb67-476" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb67-473"><a href="#cb67-473" aria-hidden="true" tabindex="-1"></a>fig_keystone</span>
+<span id="cb67-474"><a href="#cb67-474" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb67-475"><a href="#cb67-475" aria-hidden="true" tabindex="-1"></a><span class="fu">ggsave</span>(<span class="fu">here</span>(<span class="st">"results/keystone_fig.png"</span>), fig_keystone, <span class="at">width =</span> <span class="dv">10</span>, <span class="at">height =</span> <span class="dv">7</span>, <span class="at">dpi =</span> <span class="dv">300</span>)</span>
+<span id="cb67-476"><a href="#cb67-476" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
 </code></pre></div><button title="Copy to Clipboard" class="code-copy-button" data-in-quarto-modal=""><i class="bi"></i></button></div>
 </div></div></div></div></div>
 </div> <!-- /content -->

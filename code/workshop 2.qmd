@@ -339,7 +339,7 @@ glimpse(catch_sci)
 
 **3. We create the table**
 
-We combine the translated catch data (with scientific names), the site metadata and the daily sensor data into a single table. 
+We combine the translated catch data (with scientific names), the site metadata and the daily sensor data into a single table.
 
 ```{r}
 master_table <- catch_sci |>
@@ -370,9 +370,10 @@ stopifnot(nrow(master_table) == 480)
 sum(is.na(master_table$count))  
 ```
 
-** 2.Spatial order**
+\*\* 2.Spatial order\*\*
 
 We set the order from upstream to downstream
+
 ```{r}
 master_table <- master_table |>
   mutate(site = factor(site, levels = c("upper_ross", "mid_ross", "lower_ross", "ross_mouth")))
@@ -410,6 +411,7 @@ write_csv(summary_table, here("results/summary_table.csv"))
 
 
 ```
+
 ### Step 5: Graph
 
 To visualise the final results, we create a plot showing daily fish abundance against mean daily salinity, with a separate panel for each species. This will allow us to see how fish abundance changes along the salinity gradient for different species.
@@ -434,6 +436,3 @@ fig_keystone
 
 ggsave(here("results/keystone_fig.png"), fig_keystone, width = 10, height = 7, dpi = 300)
 ```
-
-
-
